@@ -3,8 +3,9 @@
    ========================================================= */
 'use strict';
 const $ = s => document.querySelector(s);
-const BASE = location.pathname.replace(/\/[^/]*$/, '/');
-const API = BASE + 'api/';
+const REMOTO = location.hostname.endsWith("github.io");
+const BASE = REMOTO ? "http://178.128.153.17/gastos/" : location.pathname.replace(/\/[^/]*$/, "/");
+const API = REMOTO ? "http://178.128.153.17/gastos/api/" : BASE + "api/";
 function el(t, c, h){ const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
 function toast(m){ const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 2800); }
