@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Gastos de casa">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<title>Gastos de casa</title>
+<script>
+window.addEventListener('error',function(e){document.title='ERR '+(e.message||'')+' @'+(e.lineno||'');});
+window.addEventListener('unhandledrejection',function(e){var r=e.reason;document.title='REJ '+((r&&r.message)||r||'');});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="wordmark">Gastos de casa</div>
+    <div class="top-right"><span class="pill" id="whoPill">—</span></div>
+  </header>
+
+  <main>
+    <!-- RESUMEN -->
+    <section id="view-resumen" class="view active">
+      <div class="hero">
+        <div class="hero-kicker" id="mesTitulo">—</div>
+        <h1 class="hero-title" id="totalTarjetas">—</h1>
+        <div class="hero-sub" id="totalSub"></div>
+        <select id="mesResumen"></select>
+      </div>
+      <div class="section-head"><h2>Fijos del mes</h2><span class="rule"></span></div>
+      <div id="fijos"></div>
+      <div class="section-head"><h2>En qué se va</h2><span class="rule"></span><span class="count" id="conteo"></span></div>
+      <div id="barras"></div>
+      <div class="section-head"><h2>Vencimientos</h2><span class="rule"></span></div>
+      <div id="vencimientos"></div>
+    </section>
+
+    <!-- CONCEPTOS -->
+    <section id="view-conceptos" class="view">
+      <div class="section-head"><h2>Por concepto</h2><span class="rule"></span></div>
+      <div class="filters">
+        <input id="busca" type="search" placeholder="Buscar en tus gastos…">
+        <div class="filter-row">
+          <select id="filtroMes"><option value="">Todos los meses</option></select>
+          <button class="chip" id="btnPendientes">Por clasificar</button>
+        </div>
+      </div>
+      <div id="listaConceptos"></div>
+      <div id="detalleConcepto"></div>
+      <div id="colaPendientes"></div>
+    </section>
+
+    <!-- CASA -->
+    <section id="view-casa" class="view">
+      <div class="section-head"><h2>Gastos de la casa</h2><span class="rule"></span></div>
+      <div id="casaHead"></div>
+      <div id="casaLista"></div>
+      <div class="section-head"><h2>Agregar</h2><span class="rule"></span></div>
+      <div id="formCasa"></div>
+    </section>
+
+    <!-- ESCUELA -->
+    <section id="view-escuela" class="view">
+      <div class="section-head"><h2>Escuela</h2><span class="rule"></span></div>
+      <p class="lede">Avisos importantes del correo de la escuela, ya resumidos. Se actualiza solo.</p>
+      <div id="avisos"></div>
+    </section>
+
+    <!-- ESTADOS DE CUENTA -->
+    <section id="view-estados" class="view">
+      <div class="section-head"><h2>Estados de cuenta</h2><span class="rule"></span></div>
+      <p class="lede">Aquí ves de qué mes ya tengo los estados de cuenta y de cuáles me faltan. Sube el PDF (Amex o Rappi) y yo lo proceso y lo cargo a tus conceptos. Si algún cargo no sé de qué es, te lo pregunto.</p>
+      <div id="tablaEstados"></div>
+      <div class="section-head"><h2>Subir un estado de cuenta</h2><span class="rule"></span></div>
+      <div id="formEstado"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab active" data-tab="resumen">Resumen</button>
+    <button class="tab" data-tab="conceptos">Conceptos</button>
+    <button class="tab" data-tab="casa">Casa</button>
+    <button class="tab" data-tab="escuela">Escuela</button>
+    <button class="tab" data-tab="estados">Estados</button>
+  </nav>
+
+  <div id="toast" hidden></div>
+  <div class="lock" id="lock" hidden>
+    <div class="lock-box">
+      <div class="lock-mark">Gastos de casa</div>
+      <p>Escribe tu clave para entrar.</p>
+      <input id="lockInput" type="password" placeholder="Clave">
+      <button class="btn solid wide" id="lockBtn">Entrar</button>
+      <div class="lock-err" id="lockErr"></div>
+    </div>
+  </div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

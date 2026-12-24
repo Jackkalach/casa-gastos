@@ -1,0 +1,11 @@
+{
+  "name": "Gastos de casa",
+  "short_name": "Gastos",
+  "description": "Gastos de casa: por concepto, semana y escuela.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff"
+}
