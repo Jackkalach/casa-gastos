@@ -1,7 +1,7 @@
 .env
 __pycache__/
 *.pyc
-web/fotos/
-web/estados/
+docs/fotos/
+docs/estados/
 data/
 *.db
